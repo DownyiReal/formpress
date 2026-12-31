@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formpress · Radial mark maker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%2317142b'%3E%3Crect width='40' height='40' rx='8' fill='%23b6a3ff'/%3E%3Cg transform='translate(4 4) scale(.8)'%3E%3Cpath fill='%2317142b' d='M1 1h38L27 12H1zm0 14h30L19 26H1zm0 14h18L7 40H1z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="brand"><svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40"><path fill="currentColor" d="M1 1h38L27 12H1zm0 14h30L19 26H1zm0 14h18L7 40H1z"/></svg>Formpress</div>
+  <p>Radial mark maker</p>
+  <button id="copy">Copy SVG</button><button id="save" class="dark">Download SVG <span aria-hidden="true">↓</span></button>
+</header>
+<main>
+<section aria-label="Mark preview" class="preview">
+  <div class="row switch">
+    <div role="group" aria-label="Preview mode">
+      <button data-view="mark" aria-pressed="true">Mark</button><button data-view="pack" aria-pressed="false">On a can</button><button data-view="icon" aria-pressed="false">Icon sizes</button>
+    </div>
+    <div class="undos"><button id="undo" aria-label="Undo" title="Undo">↶</button><button id="redo" aria-label="Redo" title="Redo">↷</button></div>
+  </div>
+  <div id="sheet">
+    <div class="cam">＋<span>＋</span></div>
+    <div id="art" role="img" aria-label="Radial mark, drag to change opening and twist"></div>
+    <canvas id="pack" width="1440" height="1000" hidden aria-label="Can label wrap. Use left and right arrow keys to rotate." tabindex="0"></canvas>
+    <div id="icons" hidden></div>
+    <div id="hint">Drag to sculpt</div>
+    <div class="cam">＋<span>＋</span></div>
+  </div>
+  <div class="foot"><span>Starting points</span><button id="random"><svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h3q2 0 4 4t4 4h3m-3-3 3 3-3 3M1 12h3q1 0 2-2m4-4q1-2 2-2h3m-3-3 3 3-3 3"/></svg> Shuffle</button></div>
+  <div id="presets"></div>
+</section>
+<section class="panel" aria-label="Shape editor">
+  <div class="row"><h1>Geometry</h1><button id="reset">Reset</button></div>
+  <label class="sr" for="style">Shape family</label>
+  <select id="style"></select>
+  <div id="sliders"></div>
+  <div class="row colors"><h2>Palette</h2><button id="swap">Swap ↔</button></div>
+  <div class="wells">
+    <label><input id="ink" type="color"><span>Ink<output id="inkCode"></output></span></label>
+    <label><input id="paper" type="color"><span>Paper<output id="paperCode"></output></span></label>
+  </div>
+  <div class="previewOutput"><button id="png">Save PNG ↓</button><select id="scale" aria-label="PNG side in pixels"><option>16</option><option>32</option><option>128</option><option>512</option><option selected>1024</option><option>2048</option></select></div>
+  <label class="check"><input type="checkbox" id="transparent"> Export without paper</label>
+  <button id="kit" class="dark" hidden>Download favicon kit <span aria-hidden="true">↓</span></button>
+</section>
+</main>
+<div id="status" role="status"></div>
+<dialog id="manual"><form method="dialog"><p>Select and copy the SVG below.</p><textarea aria-label="SVG code" readonly></textarea><button>Close</button></form></dialog>
+<script src="marks.js"></script><script src="studio.js"></script><script src="icons.js"></script><script src="proof.js"></script>
+</html>
